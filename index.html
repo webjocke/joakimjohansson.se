@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Joakim Johansson is a full-stack developer and the founder of sizable.se. Available for hire."
+    />
+    <meta name="theme-color" content="#000000" />
+    <title>Joakim Johansson — Full-Stack Developer and Founder</title>
+    <link rel="icon" href="./public/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <div id="particles" aria-hidden="true"></div>
+
+    <div class="site-shell">
+      <header class="profile container-wide">
+        <img class="profile__photo" src="./public/headshot.png" alt="Joakim Johansson" />
+        <div class="profile__details">
+          <p class="profile__name">Joakim Johansson</p>
+          <div class="availability availability--header">
+            <span class="availability__dot" aria-hidden="true"><span></span></span>
+            <p>Available for hire</p>
+            <a href="mailto:me@joakimjohansson.se?subject=Contact%20through%20joakimjohansson.se">Contact me</a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero container-wide" aria-labelledby="hero-title">
+          <h1 id="hero-title">
+            Full-Stack Developer and Founder of
+            <span class="gradient-text">sizable.se</span>
+          </h1>
+        </section>
+
+        <section class="experience container-wide" aria-labelledby="experience-title">
+          <div class="experience__copy">
+            <h2 id="experience-title">Experience</h2>
+            <p class="experience__lead">
+              As a versatile full stack web developer, my skills spans across various domains, including
+              frontend and backend development, serverless computing, DNS management, API integration,
+              system architecture design, multimedia processing, and IoT/embedded electronics.
+            </p>
+            <p>
+              If the technology you're seeking assistance with isn't listed here, don't worry, I'm always
+              eager to expand my knowledge and embrace new technologies to enrich my skill set.
+            </p>
+            <p>
+              Of course, this list doesn't include every technology I've worked with. Feel free to reach out
+              and discuss your specific requirements, and together, we can identify the overlapping skills
+              that best suit your project's needs.
+            </p>
+          </div>
+          <svg id="skills-bubbles" role="img" aria-label="A bubble chart of Joakim's technical experience"></svg>
+        </section>
+
+        <section class="projects container-projects" aria-labelledby="projects-title">
+          <h2 id="projects-title">Projects</h2>
+
+          <article id="project-e-commerce-system" class="project">
+            <div class="project__media">
+              <img src="./public/e-commerce-system.png" alt="E-commerce system interface" />
+              <p>
+                Currently running smoothly in production with
+                <a href="#project-sizable">the Sizable electronics store</a>.
+              </p>
+            </div>
+            <div class="project__body">
+              <h3>E-Commerce System</h3>
+              <ul class="feature-list">
+                <li>🌍 Runs serverless on the edge with automatic scaling to any workload</li>
+                <li>🚀 Uses all modern technologies and is built mostly from scratch</li>
+                <li>📄 WYSIWYG editor right on the customer-facing pages for easy and fast content management for admin</li>
+              </ul>
+              <h4>Technologies used:</h4>
+              <ul class="technology-list">
+                <li>
+                  <strong class="accent-teal">Frontend</strong>: HTML/CSS/Javascript,
+                  <a href="https://getmdl.io/">Material Design</a>,
+                  <a href="https://github.com/snabbdom/snabbdom">snabbdom</a>,
+                  <a href="https://www.chartjs.org/docs/latest/">Chart.js</a>,
+                  <a href="https://www.npmjs.com/package/exceljs">Excel.js</a>,
+                  <a href="https://easepick.com/">Easepick</a>,
+                  <a href="https://printjs.crabbly.com/">Print.js</a>,
+                  <a href="https://fonts.google.com/">Google Fonts</a>
+                </li>
+                <li>
+                  <strong class="accent-blue">Backend Compute</strong>:
+                  <a href="https://workers.cloudflare.com/">Cloudflare Workers</a>
+                </li>
+                <li>
+                  <strong class="accent-red">Data storage</strong>:
+                  <a href="https://www.cloudflare.com/products/durable-objects/">Cloudflare Durable Objects</a>,
+                  <a href="https://www.cloudflare.com/products/workers-kv/">Cloudflare KV</a>
+                </li>
+                <li>
+                  <strong class="accent-green">Hosting</strong>:
+                  <a href="https://pages.cloudflare.com/">Cloudflare Pages</a>,
+                  <a href="https://www.cloudflare.com/cdn/">Cloudflare CDN</a>
+                </li>
+                <li>
+                  <strong class="accent-pink">Other</strong>:
+                  <a href="https://algolia.com/">Algolia</a> (search),
+                  <a href="https://klarna.com/">Klarna</a> (payment),
+                  <a href="https://shipmondo.com/">Shipmondo</a> (shipping),
+                  <a href="https://www.brevo.com/">Sendinblue</a> (email),
+                  <a href="https://www.cloudflare.com/products/cloudflare-images/">Cloudflare Images</a>,
+                  <a href="https://www.linkpreview.net/">LinkPreview</a>,
+                  <a href="https://github.com/">Github</a>,
+                  <a href="https://figma.com/">Figma</a>,
+                  <a href="https://postman.com/">Postman</a>,
+                  <a href="https://monday.com/">Monday.com</a>,
+                  <a href="https://workspace.google.com/">G Suite</a>
+                </li>
+              </ul>
+              <p class="project__closing">
+                To see the system in action, check out <a href="https://sizable.se/">sizable.se</a>. Feel free
+                to reach out if you want to see the source code for anything, I'd be happy to show you.
+              </p>
+            </div>
+          </article>
+
+          <article id="project-sizable" class="project project--sizable">
+            <div class="project__media">
+              <a href="https://sizable.se/"><img src="./public/sizable.png" alt="Sizable electronics webstore" /></a>
+              <p>Uses the custom <a href="#project-e-commerce-system">sizable e-commerce system</a>.</p>
+            </div>
+            <div class="project__body">
+              <a class="project__title-link" href="https://sizable.se/"><h3>Sizable Electronics Webstore</h3></a>
+              <p>
+                Enables fast and convenient access to electronics for hobbyists and professionals in Sweden.
+                1-2 days shipping with same-day dispatch.
+              </p>
+              <div class="stats">
+                <div><p class="stats__value stats__value--green"><strong>4.6</strong>/5</p><p>average rating</p></div>
+                <div><p class="stats__value"><strong>2,000+</strong></p><p>orders shipped out</p></div>
+                <div><p class="stats__value"><strong>500+</strong></p><p>unique products</p></div>
+              </div>
+              <div class="reviews">
+                <article>
+                  <a href="https://se.trustpilot.com/reviews/63e4d294745e4800219f80fb">“Väldigt bra! - Andra gången jag handlar. Trevlig hemsida. Bra sortiment. Suveräna priser!”</a>
+                  <div><img src="./public/stars-5.svg" alt="5 out of 5 stars" /><p>5/5 by Filip</p></div>
+                </article>
+                <article>
+                  <a href="https://se.trustpilot.com/reviews/63fdfd3f9b64b1bdaf64e47b">“Suverän service! - Suverän service innan köpet. Snabb leverans av mina varor.”</a>
+                  <div><img src="./public/stars-5.svg" alt="5 out of 5 stars" /><p>5/5 by Peter</p></div>
+                </article>
+                <article>
+                  <a href="https://se.trustpilot.com/reviews/62be26da853b02c06c93cae8">“Snabb leverans och bra kundsupport! - När något krånglat har det löst sig snabbt och smidigt. Rekommenderar!”</a>
+                  <div><img src="./public/stars-5.svg" alt="5 out of 5 stars" /><p>5/5 by Viktor</p></div>
+                </article>
+              </div>
+              <a class="button" href="https://sizable.se/">Link to the store</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="journey" aria-labelledby="journey-title">
+          <div class="journey__backdrop" aria-hidden="true"></div>
+          <div class="journey__inner container-narrow">
+            <h2 id="journey-title">My Journey and Entrepreneurial Venture</h2>
+            <p>
+              After completing a technology-intensive school program and spending two years at university,
+              I decided to pursue my business idea by building my own e-commerce platform. Having sold products
+              on <a href="https://tradera.com/">tradera.com</a> for several years, I was well-acquainted with my
+              customer base and confident in taking the next step.
+            </p>
+            <p>
+              Armed with the requisite software development skills, I began constructing an e-commerce system
+              from the ground up. The process involved several iterations, initially using Node.js and native
+              JavaScript for frontend development, with the platform hosted on Google Cloud Platform's App
+              Engine and Datastore.
+            </p>
+            <p>
+              After careful consideration and witnessing significant improvements from another cloud provider,
+              I decided to migrate the entire operation to Cloudflare. Their state-of-the-art, highly scalable
+              edge computing platform—Workers, along with their Durable Objects and KV services—allowed me to
+              seamlessly transition my entire stack, and I haven't looked back since.
+            </p>
+            <p>
+              Throughout the development process, I managed the <a href="https://sizable.se/">Sizable</a> store
+              alongside its creation, using it as a test case to continually assess priorities and requirements.
+              Being my own customer proved invaluable in identifying essential features and addressing gaps in
+              the system.
+            </p>
+            <p>
+              Today, the e-commerce platform has matured significantly, offering most of the functionalities
+              store owners need for seamless operations. The system runs smoothly, allowing me to process orders
+              daily with minimal effort, achieving 80-90% passivity.
+            </p>
+            <p>
+              While I believe the e-commerce platform and the store hold great potential for the future, it's
+              crucial to periodically step back and evaluate the bigger picture to ensure continued success in
+              both business and life.
+            </p>
+          </div>
+        </section>
+
+        <section class="mini-projects container-projects" aria-labelledby="mini-projects-title">
+          <h2 id="mini-projects-title">Mini Projects</h2>
+          <p class="mini-projects__intro">
+            When I am not working on the e-commerce projects I will occasionally create small projects like these.
+          </p>
+          <div class="mini-projects__grid">
+            <article class="mini-card">
+              <a href="https://github.com/webjocke/multiClick">multiClick</a>
+              <p>A simple Arduino library that can detect single, double and long button clicks</p>
+              <div><span class="language-dot language-dot--pink"></span><p>C++</p></div>
+            </article>
+            <article class="mini-card">
+              <a href="https://github.com/webjocke/OverlayImageJoiner">Overlay Image Joiner</a>
+              <p>A simple Arduino library that can detect single, double and long buttonclicks</p>
+              <div><span class="language-dot language-dot--python"></span><p>Python</p></div>
+            </article>
+            <article class="mini-card">
+              <a href="https://github.com/webjocke/google-photos-home-assistant-lovelace">Google Photos Home Assistant Lovelace carousel</a>
+              <p>A lovelace slideshow card showing images from a google photos album</p>
+              <div><span class="language-dot language-dot--blue"></span><p>Home Assistant</p></div>
+            </article>
+            <article class="mini-card">
+              <a href="https://github.com/webjocke/Python-CAN-bus-to-Keypresses">Python CAN bus to Keypresses</a>
+              <p>A python script that listens for Can bus data on a serial port and then triggers keypresses on the computer</p>
+              <div><span class="language-dot language-dot--pink"></span><p>C++</p></div>
+            </article>
+          </div>
+          <a class="button button--github" href="https://github.com/webjocke">
+            <svg aria-hidden="true" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z" /></svg>
+            See more on my Github
+          </a>
+        </section>
+
+        <section class="contact container-narrow" aria-labelledby="contact-title">
+          <span class="availability__dot" aria-hidden="true"><span></span></span>
+          <h2 id="contact-title">Available for hire</h2>
+          <a href="mailto:me@joakimjohansson.se?subject=Contact%20through%20joakimjohansson.se">Contact me</a>
+        </section>
+      </main>
+
+      <footer class="footer container-narrow">
+        <p>Thank you for checking out my portfolio, don’t hesitate to reach out if you have any questions or are interested in hiring me.</p>
+        <div class="footer__socials">
+          <a href="https://github.com/webjocke" aria-label="Joakim on GitHub"><img src="./public/github.png" alt="" /></a>
+          <a href="https://www.linkedin.com/in/joakim-johansson-49754075" aria-label="Joakim on LinkedIn"><img src="./public/linkedin.png" alt="" /></a>
+        </div>
+        <p>©2023 joakimjohansson.se</p>
+      </footer>
+    </div>
+  </body>
+</html>
