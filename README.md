@@ -1,4 +1,11 @@
-# Joakim Johansson — Portfolio
+# joakimjohansson.se
+
+The source of [joakimjohansson.se](https://joakimjohansson.se), Joakim Johansson's portfolio.
+
+```bash
+git clone git@github.com:webjocke/joakimjohansson.se.git
+cd joakimjohansson.se
+```
 
 A static portfolio built with semantic HTML, vanilla TypeScript, and CSS. Bun is used for local development, type checking, and production bundling. The production output has no server-side runtime and can be hosted by Caddy or any other static file server.
 
@@ -44,3 +51,12 @@ example.com {
 ```
 
 Bun is only needed to build the site; it is not required on the hosting server.
+
+## Redesign
+
+`redesign/` holds the next version of the site as design variants. Each one builds into `redesign/sites/<variant>/dist`:
+
+```bash
+bun redesign/build.ts v2          # build one variant
+bun redesign/serve.ts v2 4104     # serve it locally, rebuilding on every page load
+```

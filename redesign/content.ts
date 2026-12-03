@@ -49,7 +49,7 @@ export const person = {
   linkedin: "https://www.linkedin.com/in/joakim-johansson-49754075",
   github: "https://github.com/webjocke",
   githubHandle: "webjocke",
-  sourceCode: "https://github.com/webjocke/next-portfolio",
+  sourceCode: "https://github.com/webjocke/joakimjohansson.se",
   sizable: "https://sizable.se/",
   trustpilot: "https://se.trustpilot.com/review/sizable.se",
   headshot: "/static/headshot.jpg",
