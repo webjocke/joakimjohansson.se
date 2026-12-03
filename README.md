@@ -7,6 +7,8 @@ git clone git@github.com:webjocke/joakimjohansson.se.git
 cd joakimjohansson.se
 ```
 
+The live site is the `v2` design in `redesign/`, built with `bun run build` into `dist/` and published to joakimjohansson.se from there. The previous site (`index.html`, `src/`, `public/`) is kept for reference and still builds with `bun run build:legacy` and `bun run dev:legacy`; the sections below describe it.
+
 A static portfolio built with semantic HTML, vanilla TypeScript, and CSS. Bun is used for local development, type checking, and production bundling. The production output has no server-side runtime and can be hosted by Caddy or any other static file server.
 
 ## Requirements

@@ -58,7 +58,8 @@ export interface Copy {
     title: string
     lead: string
     updated: string
-    groups: { title: string; items: { name: string; text: string }[] }[]
+    /** `logo` names a file in ./logos; without one the item shows its initials. */
+    groups: { title: string; items: { name: string; text: string; logo?: string }[] }[]
   }
   footer: { source: string }
 }
@@ -68,10 +69,10 @@ const tools = (labels: [string, string, string, string, string, string]): Copy["
   {
     label: labels[0],
     items: [
-      { name: "Claude Code", logo: "claude" },
-      { name: "Codex", logo: "codex" },
       { name: "T3 Code" },
       { name: "MCP", logo: "mcp" },
+      { name: "Claude Code", logo: "claude" },
+      { name: "Codex", logo: "codex" },
     ],
   },
   {
@@ -89,11 +90,11 @@ const tools = (labels: [string, string, string, string, string, string]): Copy["
   {
     label: labels[2],
     items: [
+      { name: "Effect", logo: "effect" },
+      { name: "Bun", logo: "bun" },
       { name: "React", logo: "react" },
       { name: "Next.js", logo: "nextjs" },
       { name: "Node", logo: "node" },
-      { name: "Bun", logo: "bun" },
-      { name: "Effect", logo: "effect" },
       { name: "WordPress", logo: "wordpress" },
     ],
   },
@@ -108,12 +109,11 @@ const tools = (labels: [string, string, string, string, string, string]): Copy["
   {
     label: labels[4],
     items: [
-      { name: "Azure", logo: "azure" },
       { name: "Docker", logo: "docker" },
-      { name: "Ansible", logo: "ansible" },
       { name: "Linux", logo: "linux" },
-      { name: "Windows Server", logo: "windows" },
-      { name: "VMware", logo: "vmware" },
+      { name: "Ansible", logo: "ansible" },
+      { name: "Azure", logo: "azure" },
+      { name: "Cloudflare", logo: "cloudflare" },
     ],
   },
   {
@@ -145,13 +145,13 @@ const en: Copy = {
   ],
   story: {
     statement:
-      "It started with electronics sold on Tradera during upper secondary school. Today it is all about one thing: great software, built faster.",
+      "It started with a company and an e-commerce platform built from scratch. Today it is all about one thing: great software, built faster.",
     chapters: [
       { when: "2016", title: "Linköping University", text: "Two years of programming studies." },
       {
         when: "2018",
         title: "Sizable AB",
-        text: "Electronics for hobbyists on an own e-commerce platform: store, admin, payments and shipping, built from scratch.",
+        text: "A complete e-commerce platform, built from scratch: storefront, admin, payments and shipping. It runs an electronics store to this day.",
       },
       {
         when: "2023",
@@ -168,7 +168,7 @@ const en: Copy = {
     cards: [
       {
         name: "Sizable",
-        text: "An electronics store on its own e-commerce platform.",
+        text: "A complete e-commerce platform, built from scratch.",
         url: "https://sizable.se/",
         image: "/static/sizable-card.webp",
       },
@@ -196,8 +196,8 @@ const en: Copy = {
   sizable: {
     title: "Sizable",
     text: [
-      "An electronics store for hobbyists, running on an e-commerce platform built from scratch: storefront, admin, payments and shipping.",
-      "Over ten years in production. Most recently moved to its own server and PostgreSQL.",
+      "A complete e-commerce platform, built from scratch: storefront, admin, payments and shipping in one system.",
+      "Today it runs an electronics store for hobbyists. Most recently moved to its own server and PostgreSQL.",
     ],
     stats: [
       { value: "4.8/5", label: "on Trustpilot", stars: 4.8 },
@@ -210,7 +210,7 @@ const en: Copy = {
     title: "At home in code. Happiest on the road.",
     text: [
       "Based in Nyköping, an hour south of Stockholm, and off travelling as often as possible, from Lofoten to Indonesia. More than ten years of code at the bottom, and AI as a natural part of every day.",
-      "AI is the future, but it still needs someone who points it in the right direction and knows what good systems look like. At home it is electronics and home automation.",
+      "AI is the future, but it still needs someone who points it in the right direction and knows what good systems look like. Other hobbies are electronics and home automation.",
     ],
     photoAlt: "Joakim Johansson in Budapest, with the Danube and the Parliament behind him",
     toolsTitle: "The stack",
@@ -231,33 +231,37 @@ const en: Copy = {
       {
         title: "Agents",
         items: [
-          { name: "Claude Code", text: "The main agent for most tasks, in the terminal and inside T3 Code." },
-          { name: "Codex", text: "A second agent for parallel work and second opinions." },
           { name: "T3 Code", text: "Many agent threads side by side, each in its own worktree." },
+          { name: "MCP", text: "Gives the agents access to issue trackers, design and docs.", logo: "mcp" },
+          { name: "Claude Code", text: "The main agent for most tasks, in the terminal and inside T3 Code.", logo: "claude" },
+          { name: "Codex", text: "A second agent for parallel work and second opinions.", logo: "codex" },
         ],
       },
       {
         title: "Context & guardrails",
         items: [
-          { name: "AGENTS.md", text: "Conventions, how to test and what an agent must never do, in every repository." },
-          { name: "Agent skills", text: "Reusable know-how for code style, deploys and publishing. Some are open source." },
-          { name: "Hooks & MCP", text: "Automatic formatting, plus access to issue trackers, design and docs." },
+          { name: "AGENTS.md", text: "Conventions, how to test and what an agent must never do, in every repository.", logo: "doc" },
+          { name: "Agent skills", text: "Reusable know-how for code style, deploys and publishing. Some are open source.", logo: "skill" },
+          { name: "Hooks", text: "Every file an agent edits is formatted automatically.", logo: "hook" },
         ],
       },
       {
         title: "Hardware & hosting",
         items: [
-          { name: "Mac", text: "macOS for all development." },
-          { name: "Mac mini M4", text: "The production server at home: Linux VMs through Lima, Docker and Caddy." },
-          { name: "sizable.dev", text: "Static test sites, published by the agents over SFTP." },
+          { name: "Mac", text: "macOS for all development.", logo: "apple" },
+          { name: "Mac mini M4", text: "The production server at home: Docker and Linux VMs through Lima, with Caddy in front.", logo: "macmini" },
+          { name: "On-premise hosting", text: "Services on own servers, at home or at the customer's site.", logo: "server" },
+          { name: "Azure", text: "Cloud services and hosting in Azure.", logo: "azure" },
         ],
       },
       {
         title: "Runtime & tooling",
         items: [
-          { name: "Bun", text: "Runtime, package manager and bundler for TypeScript." },
-          { name: "Git & GitHub CLI", text: "Branches, worktrees and pull requests." },
-          { name: "Ansible & Vault", text: "Infrastructure as code, with encrypted secrets." },
+          { name: "Effect", text: "TypeScript with typed errors, dependencies and concurrency.", logo: "effect" },
+          { name: "Bun", text: "Runtime, package manager and bundler for TypeScript.", logo: "bun" },
+          { name: "Docker Compose", text: "Every service runs the same way locally and in production.", logo: "docker" },
+          { name: "Ansible & Vault", text: "Infrastructure as code, with encrypted secrets.", logo: "ansible" },
+          { name: "Git & GitHub CLI", text: "Branches, worktrees and pull requests.", logo: "github" },
         ],
       },
     ],
@@ -283,13 +287,13 @@ const sv: Copy = {
   ],
   story: {
     statement:
-      "Det började med elektronik på Tradera under gymnasiet. Idag handlar allt om en sak: riktigt bra mjukvara, byggd snabbare.",
+      "Det började med ett eget bolag och en e-handelsplattform byggd från grunden. Idag handlar allt om en sak: riktigt bra mjukvara, byggd snabbare.",
     chapters: [
       { when: "2016", title: "Linköpings universitet", text: "Två år av programmeringsstudier." },
       {
         when: "2018",
         title: "Sizable AB",
-        text: "Elektronik för hobbyister på en egen e-handelsplattform: butik, admin, betalningar och frakt, byggt från grunden.",
+        text: "En komplett e-handelsplattform, byggd från grunden: butik, admin, betalningar och frakt. Den driver en elektronikbutik än idag.",
       },
       {
         when: "2023",
@@ -306,7 +310,7 @@ const sv: Copy = {
     cards: [
       {
         name: "Sizable",
-        text: "En elektronikbutik på en egen e-handelsplattform.",
+        text: "En komplett e-handelsplattform, byggd från grunden.",
         url: "https://sizable.se/",
         image: "/static/sizable-card.webp",
       },
@@ -334,8 +338,8 @@ const sv: Copy = {
   sizable: {
     title: "Sizable",
     text: [
-      "En elektronikbutik för hobbyister som körs på en e-handelsplattform byggd från grunden: butik, admin, betalningar och frakt.",
-      "Över tio år i drift. Senast flyttad till en egen server och PostgreSQL.",
+      "En komplett e-handelsplattform, byggd från grunden: butik, admin, betalningar och frakt i ett och samma system.",
+      "Idag driver den en elektronikbutik för hobbyister. Senast flyttad till en egen server och PostgreSQL.",
     ],
     stats: [
       { value: "4,8/5", label: "på Trustpilot", stars: 4.8 },
@@ -348,7 +352,7 @@ const sv: Copy = {
     title: "Hemma i koden. Gärna på resande fot.",
     text: [
       "Bor i Nyköping, en timme söder om Stockholm, men reser så ofta det går, från Lofoten till Indonesien. Över tio år av kod i grunden, och AI som en självklar del av vardagen.",
-      "AI är framtiden, men den behöver fortfarande någon som pekar den i rätt riktning och vet hur bra system ser ut. Hemma blir det elektronik och hemautomation.",
+      "AI är framtiden, men den behöver fortfarande någon som pekar den i rätt riktning och vet hur bra system ser ut. Övriga hobbys är elektronik och hemautomation.",
     ],
     photoAlt: "Joakim Johansson i Budapest, med Donau och parlamentet i bakgrunden",
     toolsTitle: "Stacken",
@@ -369,33 +373,37 @@ const sv: Copy = {
       {
         title: "Agenter",
         items: [
-          { name: "Claude Code", text: "Huvudagenten för de flesta uppgifter, i terminalen och i T3 Code." },
-          { name: "Codex", text: "En andra agent för parallellt arbete och second opinions." },
           { name: "T3 Code", text: "Många agenttrådar sida vid sida, var och en i sin egen worktree." },
+          { name: "MCP", text: "Ger agenterna tillgång till ärenden, design och dokumentation.", logo: "mcp" },
+          { name: "Claude Code", text: "Huvudagenten för de flesta uppgifter, i terminalen och i T3 Code.", logo: "claude" },
+          { name: "Codex", text: "En andra agent för parallellt arbete och second opinions.", logo: "codex" },
         ],
       },
       {
         title: "Kontext & skyddsräcken",
         items: [
-          { name: "AGENTS.md", text: "Konventioner, hur man testar och vad en agent aldrig får göra, i varje repo." },
-          { name: "Agent skills", text: "Återanvändbar kunskap om kodstil, deploy och publicering. En del är öppen källkod." },
-          { name: "Hooks & MCP", text: "Automatisk formatering, och tillgång till ärenden, design och dokumentation." },
+          { name: "AGENTS.md", text: "Konventioner, hur man testar och vad en agent aldrig får göra, i varje repo.", logo: "doc" },
+          { name: "Agent skills", text: "Återanvändbar kunskap om kodstil, deploy och publicering. En del är öppen källkod.", logo: "skill" },
+          { name: "Hooks", text: "Varje fil en agent ändrar formateras automatiskt.", logo: "hook" },
         ],
       },
       {
         title: "Hårdvara & hosting",
         items: [
-          { name: "Mac", text: "macOS för all utveckling." },
-          { name: "Mac mini M4", text: "Produktionsservern hemma: Linux-VM:ar via Lima, Docker och Caddy." },
-          { name: "sizable.dev", text: "Statiska testsajter som agenterna publicerar via SFTP." },
+          { name: "Mac", text: "macOS för all utveckling.", logo: "apple" },
+          { name: "Mac mini M4", text: "Produktionsservern hemma: Docker och Linux-VM:ar via Lima, med Caddy framför.", logo: "macmini" },
+          { name: "On-premise hosting", text: "Tjänster på egna servrar, hemma eller på plats hos kunden.", logo: "server" },
+          { name: "Azure", text: "Molntjänster och drift i Azure.", logo: "azure" },
         ],
       },
       {
         title: "Runtime & verktyg",
         items: [
-          { name: "Bun", text: "Runtime, pakethanterare och bundler för TypeScript." },
-          { name: "Git & GitHub CLI", text: "Grenar, worktrees och pull requests." },
-          { name: "Ansible & Vault", text: "Infrastruktur som kod, med krypterade hemligheter." },
+          { name: "Effect", text: "TypeScript med typade fel, beroenden och samtidighet.", logo: "effect" },
+          { name: "Bun", text: "Runtime, pakethanterare och bundler för TypeScript.", logo: "bun" },
+          { name: "Docker Compose", text: "Varje tjänst körs likadant lokalt som i produktion.", logo: "docker" },
+          { name: "Ansible & Vault", text: "Infrastruktur som kod, med krypterade hemligheter.", logo: "ansible" },
+          { name: "Git & GitHub CLI", text: "Grenar, worktrees och pull requests.", logo: "github" },
         ],
       },
     ],

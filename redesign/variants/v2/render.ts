@@ -176,14 +176,19 @@ function sizable(c: Copy): string {
     <div class="spot__media" aria-hidden="true" data-scroll>
       <figure class="shot shot--back"><img src="/static/sizable-product.webp" alt="" loading="lazy" width="1600" height="1000"></figure>
       <figure class="shot shot--front"><span class="shot__bar"><i></i><i></i><i></i><b>sizable.se</b></span><img src="/static/sizable-shop.webp" alt="" loading="lazy" width="1600" height="1000"></figure>
-      <figure class="shot shot--phone"><span class="shot__island"></span><img src="/static/sizable-phone.webp" alt="" loading="lazy" width="780" height="1688"></figure>
+      <figure class="shot shot--phone"><span class="shot__screen"><span class="shot__island"></span><img src="/static/sizable-phone.webp" alt="" loading="lazy" width="780" height="1688"></span></figure>
     </div>
   </div>
 </section>`
 }
 
+/** A tool's logo, or its first two letters in a small square when it has none. */
+function mark(name: string, logoName: string | undefined): string {
+  return logoName ? logo(logoName) : `<span class="mark-mono" aria-hidden="true">${esc(name.slice(0, 2))}</span>`
+}
+
 function tool(t: Tool): string {
-  return `<li class="chip">${t.logo ? logo(t.logo) : `<span class="chip__mono" aria-hidden="true">${esc(t.name.slice(0, 2))}</span>`}<span>${esc(t.name)}</span></li>`
+  return `<li class="chip">${mark(t.name, t.logo)}<span>${esc(t.name)}</span></li>`
 }
 
 function about(c: Copy): string {
@@ -232,12 +237,28 @@ function smooth(points: [number, number][], closed: boolean): string {
   return closed ? `${d}Z` : d
 }
 
-// Simplified outlines, as latitude and longitude.
+// Simplified outlines, as latitude and longitude. The coast runs from north of
+// Gävle down past Kalmar, far beyond the map's own box, so on wide screens the
+// coast and the sea can carry on across the whole contact section.
 const coast: [number, number][] = [
+  [61.2, 17.25], [60.68, 17.2], [60.55, 17.6], [60.42, 18.15], [60.33, 18.45], [60.1, 18.82], [59.9, 18.95],
   [59.76, 18.95], [59.6, 18.75], [59.45, 18.4], [59.36, 18.15], [59.33, 18.07], [59.28, 18.3], [59.13, 18.4],
   [59.0, 18.1], [58.9, 17.95], [58.96, 17.75], [58.89, 17.55], [58.82, 17.3], [58.76, 17.1], [58.753, 17.008],
   [58.67, 17.1], [58.66, 16.85], [58.63, 16.55], [58.59, 16.19], [58.565, 16.45], [58.55, 16.75], [58.49, 16.94],
-  [58.38, 16.88], [58.2, 16.8], [58.0, 16.75], [57.75, 16.65],
+  [58.38, 16.88], [58.2, 16.8], [58.0, 16.75], [57.75, 16.65], [57.5, 16.7], [57.26, 16.5], [57.0, 16.45],
+  [56.66, 16.37], [56.2, 16.0],
+]
+const islands: [number, number][][] = [
+  // Gotland
+  [
+    [57.93, 18.75], [57.85, 19.05], [57.7, 18.85], [57.55, 18.8], [57.43, 18.85], [57.2, 18.6], [57.0, 18.4],
+    [56.9, 18.15], [57.05, 18.1], [57.3, 18.1], [57.5, 18.1], [57.64, 18.28], [57.8, 18.5], [57.9, 18.62],
+  ],
+  // Öland
+  [
+    [57.37, 17.08], [57.2, 17.12], [56.95, 16.95], [56.7, 16.75], [56.45, 16.6], [56.2, 16.43], [56.3, 16.38],
+    [56.6, 16.5], [56.9, 16.7], [57.15, 16.88],
+  ],
 ]
 const lakes: [number, number][][] = [
   // Mälaren
@@ -247,12 +268,18 @@ const lakes: [number, number][][] = [
   ],
   // Hjälmaren
   [[59.27, 15.75], [59.3, 16.05], [59.25, 16.35], [59.2, 16.05]],
+  // Vättern, west of the map's box: only drawn when the map spreads across the section.
+  [
+    [58.88, 14.88], [58.7, 14.75], [58.45, 14.55], [58.2, 14.25], [57.95, 14.1], [57.77, 14.15], [57.85, 14.35],
+    [58.1, 14.55], [58.4, 14.85], [58.62, 14.95],
+  ],
 ]
 
 function map(c: Copy): string {
   const m = c.contact.map
   const cx = 200
-  const sea = `M400 0L${smooth(coast.map(project), false).slice(1)}L400 360Z`
+  // Everything east of the coast, out to far beyond the map's box.
+  const sea = `M2400 -1600L${smooth(coast.map(project), false).slice(1)}L2400 2000Z`
   const place = (p: (typeof mapPlaces)[number], i: number) => {
     const left = p.x < cx - 20 && !p.edge
     if (p.home) {
@@ -278,10 +305,11 @@ function map(c: Copy): string {
       </radialGradient>
       <mask id="map-fade"><rect width="400" height="360" fill="url(#map-fade-gradient)"/></mask>
     </defs>
-    <g mask="url(#map-fade)">
+    <g class="map__water" mask="url(#map-fade)">
       <path class="map__sea" d="${sea}"/>
       <path class="map__sea-dots" d="${sea}" fill="url(#map-dots)"/>
-      ${lakes.map((l) => `<path class="map__lake" d="${smooth(l.map(project), true)}"/>`).join("")}
+      ${islands.map((l) => `<path class="map__island" d="${smooth(l.map(project), true)}"/>`).join("")}
+      ${lakes.map((l, i) => `<path class="map__lake${i === lakes.length - 1 ? " map__lake--wide" : ""}" d="${smooth(l.map(project), true)}"/>`).join("")}
     </g>
     <text class="map__sea-label" x="300" y="292" text-anchor="middle">${m.sea}</text>
     ${mapPlaces.map(place).join("")}
@@ -319,7 +347,7 @@ function setup(c: Copy): string {
       ${s.groups
         .map(
           (g, i) => `<section class="setup__group" style="--d:${i * 80}ms" data-reveal><h3>${g.title}</h3><dl>${g.items
-            .map((x) => `<div><dt>${x.name}</dt><dd>${x.text}</dd></div>`)
+            .map((x) => `<div><dt>${mark(x.name, x.logo)}<span>${x.name}</span></dt><dd>${x.text}</dd></div>`)
             .join("")}</dl></section>`,
         )
         .join("")}

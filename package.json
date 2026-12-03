@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun ./index.html",
-    "build": "bun run build.ts",
+    "dev": "bun redesign/serve.ts v2 4104",
+    "build": "bun redesign/build.ts v2 --production --origin=https://joakimjohansson.se && rm -rf dist && cp -R redesign/sites/v2/dist dist",
+    "dev:legacy": "bun ./index.html",
+    "build:legacy": "bun run build.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

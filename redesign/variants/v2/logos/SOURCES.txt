@@ -2,10 +2,12 @@ Single-colour logos, inlined into the page at build time.
 
 From Simple Icons 16.39.0 (CC0 1.0): claude, mcp (modelcontextprotocol), typescript,
 dotnet, go, cplusplus, arduino, php, react, nextjs (nextdotjs), node (nodedotjs), bun,
-effect, wordpress, postgresql, rabbitmq, docker, ansible, linux, vmware, github,
+effect, wordpress, postgresql, rabbitmq, docker, ansible, linux, github,
 gitlab, redmine, apple, git, caddy, cloudflare.
 
 From Devicon 2.18.0 (MIT, see DEVICON-LICENSE.txt): codex, csharp, mssql
-(microsoftsqlserver), azure, azuredevops, windows (windows11).
+(microsoftsqlserver), azure, azuredevops.
 
 The brands belong to their owners. Fills were removed so the logos take the text colour.
+
+Drawn for this site: doc, skill, hook, server, macmini.
