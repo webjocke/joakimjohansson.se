@@ -20,6 +20,7 @@ current site in the repository root.
   `node_modules/@fontsource*` at build time.
 - `static/`: headshot, Open Graph image and favicon, served under `/static/`.
 - `variants/<id>/`: `render.ts`, `styles.css` and `client.ts` for one variant.
+- `hero-video/`: the tools that turn a generated clip into the v2 hero video.
 - `sites/<id>/`: build output (`dist/`, ignored by Git) and the
   `.sizable-static-site.json` assignment for that variant's test site.
 
