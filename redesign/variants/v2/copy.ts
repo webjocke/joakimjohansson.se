@@ -136,12 +136,12 @@ const en: Copy = {
     secondary: "Get in touch",
   },
   threads: [
-    { title: "Stock sync", next: "Test with real orders." },
-    { title: "Review PR #211", next: "Fix the real one." },
-    { title: "Upgrade Bun", next: "Bump CI too." },
-    { title: "Contact map", next: "Tighten mobile." },
-    { title: "Payment API", next: "Start step one." },
-    { title: "Release", next: "OK. Ship it." },
+    { title: "Stock sync", next: "Replay last week's orders and diff the stock." },
+    { title: "Review PR #211", next: "That's the symptom. Why does the cache go stale?" },
+    { title: "Upgrade Bun", next: "Pin the same version in CI and the Dockerfile." },
+    { title: "Contact map", next: "Load it when it scrolls into view, and test at 320px." },
+    { title: "Payment API", next: "Idempotency first. A retry must never charge twice." },
+    { title: "Release", next: "All green. Ship it and watch the error rate." },
   ],
   story: {
     statement:
@@ -278,12 +278,12 @@ const sv: Copy = {
     secondary: "Hör av dig",
   },
   threads: [
-    { title: "Lagersynk", next: "Testa med riktiga ordrar." },
-    { title: "Granska PR #211", next: "Rätta det riktiga." },
-    { title: "Uppgradera Bun", next: "Uppdatera CI också." },
-    { title: "Kontaktkarta", next: "Snyggare på mobil." },
-    { title: "Betal-API", next: "Börja med steg ett." },
-    { title: "Release", next: "OK. Skicka ut den." },
+    { title: "Lagersynk", next: "Kör om förra veckans ordrar. Stämmer saldot?" },
+    { title: "Granska PR #211", next: "Det där är bara ett plåster. Varför blir cachen gammal?" },
+    { title: "Uppgradera Bun", next: "Glöm inte att pinna samma version i CI och Docker." },
+    { title: "Kontaktkarta", next: "Lazy-loada den och kolla hur den ser ut på 320\u00a0px." },
+    { title: "Betal-API", next: "Idempotensen först. En retry får aldrig dra dubbelt." },
+    { title: "Release", next: "Allt grönt. Släpp den och håll ett öga på loggarna." },
   ],
   story: {
     statement:
