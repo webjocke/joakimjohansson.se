@@ -355,7 +355,7 @@ section[id] {
   inset: auto 0 0;
   height: calc(100% / var(--figure-share));
   /* Shows until the video has loaded. */
-  background: url("/static/hero-2-poster.webp") 50% 100% / cover;
+  background: url("/static/hero-3-poster.webp") 50% 100% / cover;
   translate: 0 calc(var(--hp, 0) * 14%);
 }
 .hero__video {

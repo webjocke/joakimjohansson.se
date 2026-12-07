@@ -72,9 +72,9 @@ function hero(c: Copy): string {
   </div>
   <div class="hero__figure" aria-hidden="true">
     <div class="hero__scene">
-      <video class="hero__video" poster="/static/hero-2-poster.webp" width="1920" height="1080" autoplay muted loop playsinline>
-        <source src="/static/hero-2-1080.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)">
-        <source src="/static/hero-2-1080.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+      <video class="hero__video" poster="/static/hero-3-poster.webp" width="1920" height="1080" autoplay muted loop playsinline>
+        <source src="/static/hero-3-1080.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)">
+        <source src="/static/hero-3-1080.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
       </video>
     </div>
     <div class="threads">${threads}</div>
@@ -374,7 +374,7 @@ const variant: Variant = {
     const c = copy[ctx.lang]
     return {
       bodyClass: "page-home",
-      head: '<link rel="preload" href="/static/hero-2-poster.webp" as="image" type="image/webp">',
+      head: '<link rel="preload" href="/static/hero-3-poster.webp" as="image" type="image/webp">',
       body: `${header(ctx, c)}
 <main id="main">
 ${hero(c)}
