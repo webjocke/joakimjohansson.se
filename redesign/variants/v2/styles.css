@@ -404,23 +404,22 @@ section[id] {
   --z: 1;
   position: absolute;
   width: clamp(170px, 13vw, 230px);
-  /* Nearer threads move a little more with the pointer and the scroll. */
-  translate: calc(var(--mx, 0) * var(--z) * 7px)
-    calc(var(--my, 0) * var(--z) * 5px - var(--hp, 0) * var(--z) * 100px);
+  /* Nearer threads move a little more with the pointer and the scroll. --fx and
+     --fy are the drift. */
+  translate: calc(var(--mx, 0) * var(--z) * 7px + var(--fx))
+    calc(var(--my, 0) * var(--z) * 5px - var(--hp, 0) * var(--z) * 100px + var(--fy));
   scale: calc(0.9 + var(--z) * 0.1);
   animation: float var(--dur, 10s) ease-in-out var(--delay, 0s) infinite;
 }
 /* Three on each side, close to him: beside his head, then down past his shoulders. */
 .thread-slot:nth-child(1) {
   --z: 1;
-  --r: -1deg;
   --dur: 9.2s;
   left: 33%;
   top: 42%;
 }
 .thread-slot:nth-child(2) {
   --z: 1.2;
-  --r: 0.8deg;
   --dur: 11.4s;
   --delay: -3s;
   left: 21.5%;
@@ -428,7 +427,6 @@ section[id] {
 }
 .thread-slot:nth-child(3) {
   --z: 0.8;
-  --r: 1deg;
   --dur: 10.1s;
   --delay: -6s;
   left: 25%;
@@ -436,7 +434,6 @@ section[id] {
 }
 .thread-slot:nth-child(4) {
   --z: 1.1;
-  --r: 1deg;
   --dur: 10.7s;
   --delay: -2s;
   right: 32%;
@@ -444,7 +441,6 @@ section[id] {
 }
 .thread-slot:nth-child(5) {
   --z: 0.9;
-  --r: -0.8deg;
   --dur: 12.3s;
   --delay: -7s;
   right: 21%;
@@ -452,26 +448,43 @@ section[id] {
 }
 .thread-slot:nth-child(6) {
   --z: 1.05;
-  --r: -1deg;
   --dur: 9.8s;
   --delay: -4.5s;
   right: 24%;
   top: 67%;
 }
-/* A slow, small drift, different for every thread. */
+/* A slow, small drift, different for every thread. It animates two registered
+   properties rather than transform: a transform animation runs on the compositor,
+   which slides a picture of the thread taken once and blurs the text between whole
+   pixels, while this one draws the text sharp at every position. A tilt would blur
+   the threads the same way, so they stay straight. */
+@property --fx {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fy {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 @keyframes float {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+    --fx: 0px;
+    --fy: 0px;
   }
   25% {
-    transform: translate3d(2px, -3px, 0) rotate(0.25deg);
+    --fx: 2px;
+    --fy: -3px;
   }
   50% {
-    transform: translate3d(0, -5px, 0) rotate(0deg);
+    --fx: 0px;
+    --fy: -5px;
   }
   75% {
-    transform: translate3d(-2px, -2px, 0) rotate(-0.25deg);
+    --fx: -2px;
+    --fy: -2px;
   }
 }
 .thread {
@@ -490,10 +503,8 @@ section[id] {
   font-size: 0.92rem;
   line-height: 1.3;
   text-shadow: 0 1px 2px rgba(10, 20, 40, 0.25);
-  rotate: var(--r, 0deg);
   transition:
     box-shadow 0.6s ease,
-    rotate 0.5s var(--spring),
     scale 0.5s var(--spring);
 }
 .thread.is-done {
@@ -501,11 +512,10 @@ section[id] {
     inset 0 0 0 1px rgba(150, 240, 190, 0.6),
     0 18px 34px -18px rgba(8, 18, 40, 0.6);
 }
-/* The thread I am answering comes forward and straightens up. */
+/* The thread I am answering comes forward. */
 .thread.is-active {
   position: relative;
   z-index: 1;
-  rotate: 0deg;
   scale: 1.08;
 }
 .thread.is-finishing {
