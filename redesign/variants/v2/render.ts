@@ -20,6 +20,19 @@ function logo(name: string): string {
   return svg
 }
 
+/** The profile links under About and Contact. */
+function socialLinks(className: string): string {
+  const links = [
+    ["LinkedIn", person.linkedin],
+    ["GitHub", person.github],
+    ["X", person.x],
+    ["Instagram", person.instagram],
+  ]
+  return `<p class="${className}">${links
+    .map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${label} ↗</a>`)
+    .join("")}</p>`
+}
+
 /** Round flags for the language switch. It shows the flag of the language it switches to. */
 const flags = {
   sv: `<svg viewBox="0 0 16 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><path d="M5 0h2v10H5zM0 4h16v2H0z" fill="#fecc02"/></svg>`,
@@ -201,7 +214,7 @@ function about(c: Copy): string {
     <div class="about__text" data-reveal>
       <h2>${a.title}</h2>
       ${a.text.map((p) => `<p>${p}</p>`).join("")}
-      <p class="about__links"><a href="${person.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="${person.github}" target="_blank" rel="noopener">GitHub ↗</a></p>
+      ${socialLinks("about__links")}
     </div>
   </div>
   <div class="wrap tools">
@@ -327,7 +340,7 @@ function contact(ctx: RenderContext, c: Copy): string {
       <ul class="contact__terms" data-reveal>${k.terms.map((x) => `<li>${x}</li>`).join("")}</ul>
       <div class="contact__actions" data-reveal>
         <a class="btn btn--ink" href="${ctx.mailto}">${k.email} <span aria-hidden="true">→</span></a>
-        <p class="contact__links"><a href="${person.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="${person.github}" target="_blank" rel="noopener">GitHub ↗</a></p>
+        ${socialLinks("contact__links")}
       </div>
     </div>
     ${map(c)}

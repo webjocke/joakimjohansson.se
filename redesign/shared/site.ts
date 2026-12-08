@@ -120,7 +120,7 @@ export function renderDocument({ ctx, variant, page, origin, preview, assets }: 
     image: url(person.headshot),
     email: `mailto:${person.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Nyköping", addressCountry: "SE" },
-    sameAs: [person.linkedin, person.github],
+    sameAs: [person.linkedin, person.github, person.x, person.instagram],
     worksFor: [
       { "@type": "Organization", name: "Sizable AB", url: person.sizable },
       { "@type": "Organization", name: "LearningWell" },

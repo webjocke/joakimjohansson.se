@@ -46,9 +46,11 @@ export const person = {
   name: "Joakim Johansson",
   initials: "JJ",
   email: "me@joakimjohansson.se",
-  linkedin: "https://www.linkedin.com/in/joakim-johansson-49754075",
+  linkedin: "https://www.linkedin.com/in/webjocke/",
   github: "https://github.com/webjocke",
   githubHandle: "webjocke",
+  x: "https://x.com/webjocke",
+  instagram: "https://www.instagram.com/webjocke/",
   sourceCode: "https://github.com/webjocke/joakimjohansson.se",
   sizable: "https://sizable.se/",
   trustpilot: "https://se.trustpilot.com/review/sizable.se",
@@ -215,7 +217,7 @@ const en: Content = {
     usesTitle: "Uses — Joakim Johansson",
     usesDescription:
       "The tools, agents and setup behind Joakim Johansson's agentic development workflow.",
-    ogImageAlt: "Joakim Johansson — One developer. Many agents. One responsibility.",
+    ogImageAlt: "Joakim Johansson, full-stack developer building with AI agents",
   },
   ui: {
     nav: {
@@ -861,7 +863,7 @@ const sv: Content = {
       "Fullstack-utvecklare i Nyköping. Över tio år av handskriven kod, nu bygger jag mjukvara med parallella AI-agenter (Claude Code, Codex och T3 Code) och granskar allt som levereras. Öppen för anställning eller konsultuppdrag, remote eller hybrid.",
     usesTitle: "Uses – Joakim Johansson",
     usesDescription: "Verktygen, agenterna och uppsättningen bakom Joakim Johanssons agentiska arbetssätt.",
-    ogImageAlt: "Joakim Johansson – En utvecklare. Flera agenter. Ett ansvar.",
+    ogImageAlt: "Joakim Johansson, fullstack-utvecklare som bygger med AI-agenter",
   },
   ui: {
     nav: {
